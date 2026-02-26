@@ -1,0 +1,31 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+bin/
+obj/
+Debug/
+Release/
+
+## ASP.NET
+*.publishsettings
+*.azurePubxml
+*.pubxml
+
+## IIS Express
+/.vs/config/applicationhost.config
+
+## NuGet
+packages/
+*.nupkg
+
+## Logs
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
