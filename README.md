@@ -1,6 +1,12 @@
 # LibraryMS — Library Management System
 
-A modern, full-featured library management system built with **ASP.NET Web Forms** and **SQL Server**. LibraryMS provides a clean dark-themed UI for both members and administrators to manage books, authors, publishers, and book issuing operations.
+A modern, full-featured library management system. Originally built with **ASP.NET Web Forms** (.NET Framework 4.7.2) and later migrated to **ASP.NET Core 8 Razor Pages** for modern deployment and maintainability. LibraryMS provides a clean dark-themed UI for both members and administrators to manage books, authors, publishers, and book issuing operations.
+
+## Projects
+- `/LibraryManagementSystem` — Original Web Forms version (.NET Framework 4.7.2)
+- `/LibraryManagementSystemRazor` — Migrated ASP.NET Core 8 Razor Pages version
+
+### [Live Demo](https://terry-m26.github.io/LibraryManagementSystem/)
 
 ![HomePage](screenshots/HomePage.png)
 
@@ -55,12 +61,29 @@ A modern, full-featured library management system built with **ASP.NET Web Forms
 
 ## Tech Stack
 
+### Original (Web Forms)
 | Layer        | Technology                          |
 |--------------|-------------------------------------|
 | **Frontend** | ASP.NET Web Forms, Bootstrap 5, Font Awesome, jQuery, DataTables |
 | **Backend**  | C# (.NET Framework 4.7.2)          |
 | **Database** | Microsoft SQL Server (SQL Express)  |
 | **Styling**  | Custom CSS with dark theme, Google Fonts (Inter) |
+
+### Migrated (ASP.NET Core)
+| Layer        | Technology                          |
+|--------------|-------------------------------------|
+| **Frontend** | ASP.NET Core Razor Pages, Bootstrap 5, Font Awesome, jQuery, DataTables |
+| **Backend**  | C# (.NET 8)                         |
+| **Database** | Microsoft SQL Server (SQL Express)  |
+| **Styling**  | Custom CSS with dark theme, Google Fonts (Inter) |
+
+## Migration Highlights
+- ✅ **Framework**: ASP.NET Web Forms → ASP.NET Core 8 Razor Pages
+- ✅ **Database**: Same SQL Server database (no changes needed)
+- ✅ **Authentication**: Session-based auth preserved
+- ✅ **UI**: Dark theme + Bootstrap 5 + DataTables maintained
+- ✅ **Features**: All CRUD operations, book issuing, user management
+- ✅ **Security**: Password hashing, parameterized queries, role-based access control
 
 ---
 
@@ -99,9 +122,10 @@ LibraryManagementSystem/
 
 ### Prerequisites
 
-- **Visual Studio 2019** or later (with ASP.NET and web development workload)
+- **Visual Studio 2022** (with ASP.NET and web development workload)
 - **SQL Server Express** (LocalDB or full instance)
-- **.NET Framework 4.7.2**
+- **.NET 8 SDK** (for Razor Pages version)
+- **.NET Framework 4.7.2** (for Web Forms version)
 
 ### Database Setup
 
@@ -177,12 +201,23 @@ INSERT INTO admin_login_tbl (username, password) VALUES ('admin', '<hashed_passw
 
 ### Running the Application
 
+#### ASP.NET Core Razor Pages (Recommended)
 1. Clone this repository:
    ```bash
    git clone https://github.com/Terry-M26/LibraryManagementSystem.git
    ```
-2. Open `LibraryManagementSystem.sln` in Visual Studio
-3. Update the connection string in `Web.config` if your SQL Server instance name differs:
+2. Open `LibraryManagementSystemRazor/LibraryManagementSystemRazor.csproj` in Visual Studio
+3. Update the connection string in `appsettings.json` if your SQL Server instance name differs:
+   ```json
+   "ConnectionStrings": {
+     "con": "Data Source=.\\SQLEXPRESS;Initial Catalog=LibraryManagementSystemDb;Integrated Security=True;TrustServerCertificate=True"
+   }
+   ```
+4. Build and run (`F5`)
+
+#### ASP.NET Web Forms (Legacy)
+1. Open `LibraryManagementSystem.sln` in Visual Studio
+2. Update the connection string in `Web.config` if your SQL Server instance name differs:
    ```xml
    <connectionStrings>
        <add name="con"
@@ -190,8 +225,8 @@ INSERT INTO admin_login_tbl (username, password) VALUES ('admin', '<hashed_passw
             providerName="System.Data.SqlClient" />
    </connectionStrings>
    ```
-4. Build the solution (`Ctrl + Shift + B`)
-5. Run the project (`F5` or `Ctrl + F5`)
+3. Build the solution (`Ctrl + Shift + B`)
+4. Run the project (`F5` or `Ctrl + F5`)
 
 ---
 

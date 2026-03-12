@@ -1,0 +1,136 @@
+@page
+@model AdminUserManagementModel
+
+<div class="admin-page-header">
+    <div class="container-fluid px-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-users-cog me-2"></i>Member Management</h2>
+            <a asp-page="/Index" class="btn btn-outline-light btn-sm"><i class="fas fa-home me-2"></i>Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-4 pb-4">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i>Member Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="member-avatar"><i class="fas fa-user"></i></div>
+
+                    <form method="post">
+                        <div class="form-group">
+                            <label><i class="fas fa-id-card me-1"></i> Member ID</label>
+                            <div class="input-group">
+                                <input asp-for="SearchId" class="form-control" placeholder="Enter member ID" />
+                                <button asp-page-handler="Search" type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <hr class="my-3" />
+
+                    @if (Model.FoundMember != null)
+                    {
+                        <div class="form-group">
+                            <label><i class="fas fa-user me-1"></i> Full Name</label>
+                            <input class="form-control bg-light" value="@Model.FoundMember.FullName" readonly />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><i class="fas fa-birthday-cake me-1"></i> DOB</label>
+                                    <input class="form-control bg-light" value="@Model.FoundMember.Dob" readonly />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><i class="fas fa-phone me-1"></i> Contact</label>
+                                    <input class="form-control bg-light" value="@Model.FoundMember.ContactNo" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope me-1"></i> Email</label>
+                            <input class="form-control bg-light" value="@Model.FoundMember.Email" readonly />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><i class="fas fa-city me-1"></i> City</label>
+                                    <input class="form-control bg-light" value="@Model.FoundMember.City" readonly />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label><i class="fas fa-mail-bulk me-1"></i> Pin Code</label>
+                                    <input class="form-control bg-light" value="@Model.FoundMember.Pincode" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt me-1"></i> Address</label>
+                            <textarea class="form-control bg-light" rows="2" readonly>@Model.FoundMember.FullAddress</textarea>
+                        </div>
+                        <form method="post">
+                            <input type="hidden" asp-for="SearchId" value="@Model.FoundMember.MemberId" />
+                            <div class="d-grid mt-4">
+                                <button asp-page-handler="Delete" type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-2"></i>Delete Member
+                                </button>
+                            </div>
+                        </form>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.Message))
+                    {
+                        <div class="alert alert-danger">@Model.Message</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>All Members</h5>
+                    <span class="badge bg-primary">Registered Users</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="membersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>City</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in Model.Members)
+                                {
+                                    <tr>
+                                        <td>@m.MemberId</td>
+                                        <td>@m.FullName</td>
+                                        <td>@m.ContactNo</td>
+                                        <td>@m.Email</td>
+                                        <td>@m.City</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>$(document).ready(function () { $('#membersTable').DataTable(); });</script>
+}

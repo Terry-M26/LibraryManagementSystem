@@ -1,0 +1,198 @@
+@page
+@model AdminBookInventoryModel
+
+<div class="admin-page-header">
+    <div class="container-fluid px-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-boxes me-2"></i>Book Inventory</h2>
+            <a asp-page="/Index" class="btn btn-outline-light btn-sm"><i class="fas fa-home me-2"></i>Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-4 pb-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-book me-2"></i>Book Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="mainForm">
+                        <p class="form-section-title">Identification</p>
+                        <div class="form-group">
+                            <label>Book ID</label>
+                            <div class="input-group">
+                                <input asp-for="BookId" class="form-control" placeholder="Enter book ID" />
+                                <button asp-page-handler="Search" class="btn btn-primary" type="submit">
+                                    <i class="fas fa-search"></i> GO
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Book Name</label>
+                            <input asp-for="BookName" class="form-control" placeholder="Enter book name" />
+                        </div>
+
+                        <p class="form-section-title mt-3">Classification</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Language</label>
+                                    <select asp-for="Language" class="form-select">
+                                        <option value="">Select Language</option>
+                                        @foreach (var lang in Model.Languages)
+                                        {
+                                            <option value="@lang" selected="@(Model.Language == lang)">@lang</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Publish Date</label>
+                                    <input asp-for="PublishDate" type="date" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Author</label>
+                                    <select asp-for="AuthorName" class="form-select">
+                                        <option value="">Select Author</option>
+                                        @foreach (var a in Model.Authors)
+                                        {
+                                            <option value="@a" selected="@(Model.AuthorName == a)">@a</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Publisher</label>
+                                    <select asp-for="PublisherName" class="form-select">
+                                        <option value="">Select Publisher</option>
+                                        @foreach (var p in Model.Publishers)
+                                        {
+                                            <option value="@p" selected="@(Model.PublisherName == p)">@p</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Genres (hold Ctrl to select multiple)</label>
+                            <select asp-for="SelectedGenres" multiple class="form-select" size="5">
+                                @foreach (var g in Model.GenreOptions)
+                                {
+                                    <option value="@g" selected="@(Model.SelectedGenres.Contains(g))">@g</option>
+                                }
+                            </select>
+                        </div>
+
+                        <p class="form-section-title mt-3">Details</p>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Edition</label>
+                                    <input asp-for="Edition" class="form-control" placeholder="Edition" />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Cost ($)</label>
+                                    <input asp-for="BookCost" class="form-control" placeholder="Cost" />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Pages</label>
+                                    <input asp-for="NoOfPages" class="form-control" placeholder="Pages" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Actual Stock</label>
+                                    <input asp-for="ActualStock" class="form-control" placeholder="Stock" />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Current Stock</label>
+                                    <input asp-for="CurrentStock" class="form-control" placeholder="Current" />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Issued</label>
+                                    <input asp-for="IssuedBooks" class="form-control" placeholder="Issued" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea asp-for="BookDescription" class="form-control" rows="3" placeholder="Book description"></textarea>
+                        </div>
+
+                        <div class="row g-2 mt-2">
+                            <div class="col-4">
+                                <button asp-page-handler="Add" class="btn btn-success w-100" type="submit">Add</button>
+                            </div>
+                            <div class="col-4">
+                                <button asp-page-handler="Update" class="btn btn-warning w-100" type="submit">Update</button>
+                            </div>
+                            <div class="col-4">
+                                <button asp-page-handler="Delete" class="btn btn-danger w-100" type="submit">Delete</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>All Books</h5>
+                    <span class="badge bg-primary">@Model.Books.Count Books</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="booksTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Book Name</th>
+                                    <th>Author</th>
+                                    <th>Genre</th>
+                                    <th>Language</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var b in Model.Books)
+                                {
+                                    <tr>
+                                        <td>@b.BookId</td>
+                                        <td>@b.BookName</td>
+                                        <td>@b.AuthorName</td>
+                                        <td>@b.Genre</td>
+                                        <td>@b.Language</td>
+                                        <td>@b.CurrentStock</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>$(document).ready(function () { $('#booksTable').DataTable(); });</script>
+}

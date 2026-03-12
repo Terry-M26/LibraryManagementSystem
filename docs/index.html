@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LibraryMS — Library Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="css/customstylesheet.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open me-2"></i>LibraryMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="viewbooks.html"><i class="fas fa-search me-1"></i> Browse Books</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-2 px-3" href="signup.html"><i class="fas fa-user-plus me-1"></i> Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to <span style="color: var(--primary-light);">LibraryMS</span></h1>
+                <p>Your modern digital library management solution. Browse books, manage your reading list, and discover new favorites.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="viewbooks.html" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Browse Books</a>
+                    <a href="signup.html" class="btn btn-outline-light btn-lg"><i class="fas fa-user-plus me-2"></i>Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>What We Offer</h2>
+                <p class="text-muted">Discover the features that make LibraryMS your perfect reading companion</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-blue">
+                        <div class="icon-wrapper"><i class="fas fa-book"></i></div>
+                        <h4>Vast Collection</h4>
+                        <p>Access thousands of books across multiple genres, from classics to contemporary bestsellers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-purple">
+                        <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+                        <h4>Easy Search</h4>
+                        <p>Find your next read quickly with our powerful search and filtering system.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-green">
+                        <div class="icon-wrapper"><i class="fas fa-user-shield"></i></div>
+                        <h4>Member Portal</h4>
+                        <p>Track your borrowed books, manage returns, and view your reading history.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-orange">
+                        <div class="icon-wrapper"><i class="fas fa-clock"></i></div>
+                        <h4>24/7 Access</h4>
+                        <p>Browse and manage your library account anytime, anywhere with our online system.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-pink">
+                        <div class="icon-wrapper"><i class="fas fa-tags"></i></div>
+                        <h4>Multiple Genres</h4>
+                        <p>From Action to Slice of Life, find books in every genre that matches your taste.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card card-cyan">
+                        <div class="icon-wrapper"><i class="fas fa-headset"></i></div>
+                        <h4>Admin Support</h4>
+                        <p>Dedicated admin panel for efficient library management and member support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="mb-3">Ready to Start Reading?</h2>
+            <p class="text-muted mb-4">Join our community of book lovers today and get access to our entire collection.</p>
+            <a href="signup.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket me-2"></i>Get Started Free</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div id="footer1" class="container-fluid">
+            <div class="container">
+                <div class="row py-4">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3"><i class="fas fa-book-open me-2"></i>LibraryMS</h5>
+                        <p class="text-secondary small mb-0">A modern library management system built with ASP.NET Web Forms and SQL Server.</p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h6 class="text-white mb-3">Quick Links</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="index.html" class="footerlinks small">Home</a></li>
+                            <li><a href="viewbooks.html" class="footerlinks small">Browse Books</a></li>
+                            <li><a href="signup.html" class="footerlinks small">Sign Up</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-white mb-3">Demo Notice</h6>
+                        <p class="text-secondary small mb-0">This is a static demo of the LibraryMS frontend. Server-side features (login, database) require the full ASP.NET application.</p>
+                    </div>
+                </div>
+                <hr class="border-secondary my-0" />
+                <div class="row py-3">
+                    <div class="col text-center">
+                        <p class="text-secondary small mb-0">&copy; 2026 LibraryMS. Built with ASP.NET & SQL Server. <a href="https://github.com/Terry-M26/LibraryManagementSystem" class="footerlinks">View on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

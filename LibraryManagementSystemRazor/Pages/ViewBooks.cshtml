@@ -1,0 +1,94 @@
+@page
+@model ViewBooksModel
+
+@section Head {
+    <style>
+        .book-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--card-blue);
+        }
+        .book-card:hover { transform: translateX(5px); box-shadow: var(--shadow-lg); }
+        .book-title { color: var(--text-primary); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .book-title i { color: var(--card-blue); }
+        .book-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+        .book-meta-item { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; color: var(--text-secondary); }
+        .book-meta-item i { color: var(--card-purple); }
+        .book-meta-item strong { color: var(--text-primary); }
+        .book-description { color: var(--text-muted); font-style: italic; font-size: 0.9rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .book-id-badge { background: var(--primary); color: var(--white); padding: 0.25rem 0.75rem; border-radius: var(--radius); font-size: 0.8rem; font-weight: 600; }
+        .search-section { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+    </style>
+}
+
+<div class="section-padding">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2><i class="fas fa-books me-2"></i>Browse Our Collection</h2>
+            <p class="text-muted">Discover your next favorite read from our extensive library</p>
+        </div>
+
+        <div class="search-section">
+            <form method="get">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <label class="mb-2"><i class="fas fa-search me-2"></i>Search Books</label>
+                        <input asp-for="SearchText" class="form-control form-control-lg" placeholder="Search by title, author, or genre..." />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Search</button>
+                    </div>
+                    <div class="col-md-2">
+                        <a asp-page="/ViewBooks" class="btn btn-outline-secondary btn-lg w-100">Show All</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        @foreach (var book in Model.Books)
+        {
+            <div class="book-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h4 class="book-title mb-0">
+                        <i class="fas fa-book me-2"></i>@book.BookName
+                    </h4>
+                    <span class="book-id-badge">ID: @book.BookId</span>
+                </div>
+                <div class="book-meta">
+                    <span class="book-meta-item"><i class="fas fa-pen-fancy"></i><strong>@book.AuthorName</strong></span>
+                    <span class="book-meta-item"><i class="fas fa-theater-masks"></i>@book.Genre</span>
+                    <span class="book-meta-item"><i class="fas fa-globe"></i>@book.Language</span>
+                </div>
+                <div class="book-meta">
+                    <span class="book-meta-item"><i class="fas fa-building"></i>@book.PublisherName</span>
+                    <span class="book-meta-item"><i class="fas fa-file-alt"></i>@book.NoOfPages pages</span>
+                    <span class="book-meta-item"><i class="fas fa-bookmark"></i>Edition: @book.Edition</span>
+                    <span class="book-meta-item"><i class="fas fa-tag"></i>$@book.BookCost</span>
+                </div>
+                @if (!string.IsNullOrEmpty(book.BookDescription))
+                {
+                    <div class="book-description">
+                        <i class="fas fa-quote-left me-1"></i>@book.BookDescription
+                    </div>
+                }
+            </div>
+        }
+
+        @if (!Model.Books.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <p class="text-muted">No books found matching your search.</p>
+            </div>
+        }
+
+        <div class="text-center mt-4">
+            <a asp-page="/Index" class="back-link"><i class="fas fa-arrow-left me-2"></i>Back to Home</a>
+        </div>
+    </div>
+</div>

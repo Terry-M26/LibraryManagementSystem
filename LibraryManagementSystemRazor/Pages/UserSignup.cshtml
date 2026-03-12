@@ -1,0 +1,91 @@
+@page
+@model UserSignupModel
+
+<div class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Create Your Account</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted text-center mb-4">Join our library community and start exploring thousands of books today.</p>
+
+                        <form method="post">
+                            <h6 class="text-primary mb-3"><i class="fas fa-user me-2"></i>Personal Information</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-signature me-1"></i> Full Name</label>
+                                    <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-calendar me-1"></i> Date of Birth</label>
+                                    <input asp-for="Dob" type="date" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-phone me-1"></i> Contact No</label>
+                                    <input asp-for="ContactNo" type="number" class="form-control" placeholder="Enter phone number" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-envelope me-1"></i> Email ID</label>
+                                    <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" />
+                                </div>
+                            </div>
+
+                            <h6 class="text-primary mb-3 mt-4"><i class="fas fa-map-marker-alt me-2"></i>Address Details</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-city me-1"></i> City</label>
+                                    <input asp-for="City" class="form-control" placeholder="Enter city" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-mail-bulk me-1"></i> Pincode</label>
+                                    <input asp-for="Pincode" type="number" class="form-control" placeholder="Enter pincode" />
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label><i class="fas fa-home me-1"></i> Full Address</label>
+                                    <textarea asp-for="FullAddress" class="form-control" rows="2" placeholder="Enter your complete address"></textarea>
+                                </div>
+                            </div>
+
+                            <h6 class="text-primary mb-3 mt-4"><i class="fas fa-key me-2"></i>Account Credentials</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-id-card me-1"></i> Member ID</label>
+                                    <input asp-for="MemberId" class="form-control" placeholder="Choose a member ID" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label><i class="fas fa-lock me-1"></i> Password</label>
+                                    <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">Create Account</button>
+                            </div>
+                        </form>
+
+                        @if (!string.IsNullOrEmpty(Model.Message))
+                        {
+                            <p class="@Model.MessageCss d-block text-center mt-3">@Model.Message</p>
+                        }
+
+                        <hr class="my-4" />
+                        <div class="text-center">
+                            <p class="text-muted mb-2">Already have an account?</p>
+                            <a asp-page="/UserLogin" class="btn btn-outline-success"><i class="fas fa-sign-in-alt me-2"></i>Login Instead</a>
+                        </div>
+                        <div class="text-center mt-4">
+                            <a asp-page="/Index" class="back-link"><i class="fas fa-arrow-left me-2"></i>Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

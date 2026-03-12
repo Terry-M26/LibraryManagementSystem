@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login — LibraryMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="css/customstylesheet.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open me-2"></i>LibraryMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="viewbooks.html"><i class="fas fa-search me-1"></i> Browse Books</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-2 px-3" href="signup.html"><i class="fas fa-user-plus me-1"></i> Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="auth-container">
+        <div class="auth-card card">
+            <div class="card-body">
+                <div class="auth-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Member Login</h3>
+                <p class="text-muted text-center mb-4">Welcome back! Please enter your credentials.</p>
+
+                <div class="form-group">
+                    <label><i class="fas fa-id-card me-2"></i>Member ID</label>
+                    <input type="text" class="form-control" placeholder="Enter your member ID" />
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock me-2"></i>Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password" />
+                </div>
+
+                <div class="form-group mt-4">
+                    <button class="btn btn-success btn-block btn-lg w-100" onclick="alert('This is a static demo. Login requires the full ASP.NET application with SQL Server.')">Login</button>
+                </div>
+
+                <div class="form-group">
+                    <a href="signup.html" class="btn btn-outline-primary btn-block btn-lg w-100">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </a>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="text-center">
+                    <a href="index.html" class="back-link"><i class="fas fa-arrow-left me-2"></i>Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div id="footer1" class="container-fluid">
+            <div class="container">
+                <div class="row py-4">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3"><i class="fas fa-book-open me-2"></i>LibraryMS</h5>
+                        <p class="text-secondary small mb-0">A modern library management system built with ASP.NET Web Forms and SQL Server.</p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h6 class="text-white mb-3">Quick Links</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="index.html" class="footerlinks small">Home</a></li>
+                            <li><a href="viewbooks.html" class="footerlinks small">Browse Books</a></li>
+                            <li><a href="signup.html" class="footerlinks small">Sign Up</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-white mb-3">Demo Notice</h6>
+                        <p class="text-secondary small mb-0">This is a static demo of the LibraryMS frontend. Server-side features (login, database) require the full ASP.NET application.</p>
+                    </div>
+                </div>
+                <hr class="border-secondary my-0" />
+                <div class="row py-3">
+                    <div class="col text-center">
+                        <p class="text-secondary small mb-0">&copy; 2026 LibraryMS. Built with ASP.NET & SQL Server. <a href="https://github.com/Terry-M26/LibraryManagementSystem" class="footerlinks">View on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
